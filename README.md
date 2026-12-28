@@ -35,6 +35,10 @@ Módulo para Foundry VTT v14 que faz tokens voando parecerem voar: a imagem sai 
 
 Requer o Token Magic FX 0.8.4 ou mais novo (que usa o libWrapper).
 
+## Releasing
+
+Update `version` in `module.json`, push, then publish a GitHub release whose tag is that same version (no `v` prefix). The files are built and attached automatically.
+
 ## License
 
 [MIT](LICENSE)

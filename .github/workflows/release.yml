@@ -1,0 +1,48 @@
+name: Release
+
+# Ao publicar uma release, gera module.json e module.zip e anexa a ela.
+# Em cada push, só monta o pacote, para conferir que continua funcionando.
+on:
+  push:
+    branches: [master]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Montar module.json e module.zip
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          versao=$(jq -r .version module.json)
+          if [ -n "$TAG" ] && [ "$TAG" != "$versao" ]; then
+            echo "::error::A tag $TAG não é igual à versão $versao do module.json."
+            exit 1
+          fi
+          pagina="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          mkdir dist
+          jq --arg pagina "$pagina" --arg versao "$versao" '
+            .url = $pagina
+            | .manifest = $pagina + "/releases/latest/download/module.json"
+            | .download = $pagina + "/releases/download/" + $versao + "/module.zip"
+            | .readme = $pagina + "#readme"
+            | .bugs = $pagina + "/issues"
+            | .license = $pagina + "/blob/HEAD/LICENSE"
+          ' module.json > dist/module.json
+          cp -r main.js lang README.md LICENSE dist/
+          (cd dist && zip -r module.zip module.json main.js lang README.md LICENSE)
+
+      - name: Anexar à release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/module.json dist/module.zip --clobber
