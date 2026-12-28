@@ -1,0 +1,30 @@
+{
+  "FLYINGTOKENSFX": {
+    "Ajustes": {
+      "Gatilho": {
+        "Nome": "O que liga o voo",
+        "Dica": "Quando um token flutua e projeta sombra. A elevação é contada a partir do chão do andar.",
+        "Ambos": "Modo voar e elevação",
+        "Voar": "Só o modo voar",
+        "Elevacao": "Só a elevação",
+        "Qualquer": "Modo voar ou elevação"
+      },
+      "ForcaSombra": {
+        "Nome": "Força da sombra",
+        "Dica": "Escurece ou clareia a sombra. Em 0, não há sombra."
+      },
+      "Amplitude": {
+        "Nome": "Tamanho da flutuação",
+        "Dica": "Quanto o token sobe e desce. Em 0, fica parado no ar."
+      },
+      "Flutuacao": {
+        "Nome": "Flutuação animada",
+        "Dica": "Tokens voando sobem e descem de leve. Vale só para esta tela."
+      }
+    },
+    "Token": {
+      "Desligar": "Sem efeito de voo",
+      "DesligarDica": "O token não flutua nem projeta sombra, mesmo voando."
+    }
+  }
+}

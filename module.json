@@ -1,0 +1,49 @@
+{
+  "id": "flying-tokens-fx",
+  "title": "Flying Tokens FX",
+  "description": "<p>Flying tokens float and cast a ground shadow (Token Magic FX filter) that moves away as they climb. Nothing is written to the token and its other effects are kept.</p><p>Tokens voando flutuam e projetam sombra, mais afastada quanto mais alto, sem gravar nada no token.</p>",
+  "version": "1.2.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "Zeryen",
+      "url": "https://github.com/IgormBonfim"
+    }
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "tokenmagic",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.8.4"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "Rideable",
+        "type": "module",
+        "reason": "Riders float together with their flying mount."
+      }
+    ]
+  },
+  "esmodules": [
+    "main.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ]
+}
