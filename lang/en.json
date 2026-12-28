@@ -2,29 +2,29 @@
   "FLYINGTOKENSFX": {
     "Ajustes": {
       "Gatilho": {
-        "Nome": "What counts as flying",
-        "Dica": "When a token floats and casts a shadow. Elevation is measured from the floor of its level.",
-        "Ambos": "Fly movement and elevation",
-        "Voar": "Fly movement only",
-        "Elevacao": "Elevation only",
-        "Qualquer": "Fly movement or elevation"
+        "Nome": "Flight mode",
+        "Dica": "When a token floats and casts a shadow. Elevation is based on the floor of the level.",
+        "Ambos": "Flight mode and token elevation",
+        "Voar": "Only flight mode",
+        "Elevacao": "Only token elevation",
+        "Qualquer": "Flight mode or elevation"
       },
       "ForcaSombra": {
         "Nome": "Shadow strength",
-        "Dica": "Makes the shadow darker or lighter. At 0 there is no shadow."
+        "Dica": "Darkens or lightens the shadow. At 0, there is no shadow."
       },
       "Amplitude": {
-        "Nome": "Hover height",
-        "Dica": "How far the token bobs up and down. At 0 it stays still in the air."
+        "Nome": "Floating strength",
+        "Dica": "How much the token rises and falls. At 0, it stays still in the air."
       },
       "Flutuacao": {
-        "Nome": "Animated hovering",
-        "Dica": "Flying tokens gently bob up and down. Affects only your screen."
+        "Nome": "Animated floating",
+        "Dica": "Flying tokens gently rise and fall. (Client Only)"
       }
     },
     "Token": {
-      "Desligar": "No flight effect",
-      "DesligarDica": "The token neither floats nor casts a shadow, even while flying."
+      "Desligar": "Disable flight effect",
+      "DesligarDica": "The token does not float or cast a shadow, even while flying."
     }
   }
 }
